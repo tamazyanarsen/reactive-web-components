@@ -1,5 +1,26 @@
 # Changelog
 
+## 4.0.0; @rwcjs/ui 0.1.3; router, forms, create 0.1.2; cem-plugin 0.1.1
+
+### Ядро
+
+- **`@event`-биндинги кастомных компонентов получают payload первым аргументом.**
+  `counter({ "@change": (value, event) => ... })`: `value` — типизированный `detail` из
+  `payload<T>()`, вторым аргументом приходит сам `CustomEvent` — для `stopPropagation()`,
+  `preventDefault()` у отменяемых событий и `target`. Раньше обработчик получал только
+  событие и писал `(event) => event.detail`.
+  Само событие по-прежнему `CustomEvent` с payload в `detail` — это стандарт DOM для
+  `addEventListener` и интеграций с фреймворками; нативные `@click`/`@input` не менялись.
+- Документация, примеры и тесты переведены на новую сигнатуру обработчиков.
+
+### Экосистема
+
+- **`@rwcjs/ui` 0.1.3**, **`@rwcjs/router` 0.1.2**, **`@rwcjs/forms` 0.1.2**:
+  `peerDependencies` ядра подняты до `^4.0.0`, вызовы событий UI-кита в тестах и
+  документации переведены на новую сигнатуру.
+- **`@rwcjs/create` 0.1.2**: шаблоны ставят `@rwcjs/core ^4.0.0` и совместимые
+  `@rwcjs/router ^0.1.2`, `@rwcjs/forms ^0.1.2`.
+
 ## 3.3.1; @rwcjs/ui 0.1.2; router, forms, create, cem-plugin 0.1.1
 
 Код пакетов не менялся. Все пакеты теперь публикуются из GitHub Actions через

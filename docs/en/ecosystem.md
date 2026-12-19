@@ -22,16 +22,16 @@ and npm warns about a mismatch. `npm create @rwcjs` always installs a compatible
 
 | Package | Current line | Requires `@rwcjs/core` |
 | --- | --- | --- |
-| `@rwcjs/core` | 3.x | — |
-| `@rwcjs/ui` | 0.1.x | `^3.2.0` |
-| `@rwcjs/router` | 0.1.x | `^3.1.0` |
-| `@rwcjs/forms` | 0.1.x | `^3.1.0` |
+| `@rwcjs/core` | 4.x | — |
+| `@rwcjs/ui` | 0.1.x | `^4.0.0` |
+| `@rwcjs/router` | 0.1.x | `^4.0.0` |
+| `@rwcjs/forms` | 0.1.x | `^4.0.0` |
 | `@rwcjs/cem-plugin` | 0.1.x | — |
 | `@rwcjs/create` | 0.1.x | — |
 
 Once the companion packages reach a stable API, they will join the core's major version:
 every package will share the major, and it will change for all of them at once. "Everything
-on 4.x" will then mean "everything is compatible".
+on 5.x" will then mean "everything is compatible".
 
 ## Custom Elements Manifest
 
