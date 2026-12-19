@@ -28,7 +28,7 @@ describe("rwc-textarea", () => {
     const inputs: string[] = [];
     const changes: string[] = [];
     const element = mount(
-      rwcTextarea({ "@input": (event) => inputs.push(event.detail), "@change": (event) => changes.push(event.detail) }),
+      rwcTextarea({ "@input": (detail) => inputs.push(detail), "@change": (detail) => changes.push(detail) }),
     );
 
     type(element, "первая\nвторая");

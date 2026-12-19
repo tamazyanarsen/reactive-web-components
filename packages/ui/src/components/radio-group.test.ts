@@ -50,7 +50,7 @@ describe("rwc-radio-group", () => {
 
   test("клик выбирает вариант и шлёт change; повторный клик и отключённый вариант — нет", () => {
     const changes: string[] = [];
-    const element = mount(rwcRadioGroup({ ".options": PLANS, "@change": (event) => changes.push(event.detail) }));
+    const element = mount(rwcRadioGroup({ ".options": PLANS, "@change": (detail) => changes.push(detail) }));
 
     click(radio(element, "pro"));
     expect(element.value).toBe("pro");
@@ -65,7 +65,7 @@ describe("rwc-radio-group", () => {
   test("стрелки выбирают соседний доступный вариант по кругу и переводят фокус", () => {
     const changes: string[] = [];
     const element = mount(
-      rwcRadioGroup({ ".options": PLANS, ".value": "pro", "@change": (event) => changes.push(event.detail) }),
+      rwcRadioGroup({ ".options": PLANS, ".value": "pro", "@change": (detail) => changes.push(detail) }),
     );
 
     // team отключён — стрелка его перескакивает.

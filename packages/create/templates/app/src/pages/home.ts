@@ -8,7 +8,7 @@ export const homePage = () => {
   return section(
     h1("Hello, rwc"),
     p("A web component with props, an event and its own styles:"),
-    counter({ ".value": total, "@change": (event) => total.set(event.detail) }),
+    counter({ ".value": total, "@change": (value) => total.set(value) }),
     p(() => `Twice the value: ${doubled()}`),
   );
 };

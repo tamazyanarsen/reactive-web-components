@@ -182,7 +182,7 @@ const triggerOf = (item: AccordionItem) => item.shadowRoot?.querySelector("butto
 /**
  * Аккордеон: группа rwc-accordion-item.
  *
- *   rwcAccordion({ "@toggle": (e) => e.detail },
+ *   rwcAccordion({ "@toggle": (detail) => detail },
  *     rwcAccordionItem({ ".value": "a", ".heading": "Вопрос" }, "Ответ"),
  *     ...
  *   )

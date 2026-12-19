@@ -461,9 +461,13 @@ export type CustomElementAttrs<B extends BaseElement> = {
     : never;
 };
 
-/** Слушатели: "@имяСобытия", payload вытаскивается из эмиттера. */
+/**
+ * Слушатели: "@имяСобытия", payload вытаскивается из эмиттера.
+ * Первым аргументом приходит detail, вторым — само событие.
+ */
 export type CustomElementListeners<B extends BaseElement> = {
   [K in keyof B["events"]as `@${K & string}`]?: (
+    detail: B["events"][K] extends EventEmitter<infer Payload> ? Payload : never,
     event: CustomEvent<B["events"][K] extends EventEmitter<infer Payload> ? Payload : never>,
   ) => void;
 };
@@ -533,7 +537,10 @@ const initElement = <B extends BaseElement>(
     }
 
     if (key.startsWith("@")) {
-      element.addEventListener(camelToKebab(key.slice(1)), value as EventListener);
+      const listener = value as (detail: unknown, event: CustomEvent) => void;
+      element.addEventListener(camelToKebab(key.slice(1)), (event) => {
+        listener((event as CustomEvent).detail, event as CustomEvent);
+      });
       continue;
     }
 
@@ -559,7 +566,7 @@ const initElement = <B extends BaseElement>(
  * Регистрирует компонент и возвращает его фабрику:
  *
  *   const testComponent = useCustomComponent(TestComponent, "test-component");
- *   testComponent({ ".test": 5, "@valueChange": (e) => ... }, "дети");
+ *   testComponent({ ".test": 5, "@valueChange": (value) => ... }, "дети");
  *
  * Фабрика, а не отдельный customEl(Class): B фиксируется здесь, на регистрации,
  * поэтому инлайновые обработчики "@событие" получают точный тип payload. Если
@@ -652,7 +659,7 @@ export const configCustomComponent = <B extends BaseElement>(
  * Регистрирует компонент и сразу возвращает его фабрику:
  *
  *   const testComponent = useCustomComponent(TestComponent, "test-component");
- *   testComponent({ ".test": 5, "@valueChange": (e) => ... }, "дети");
+ *   testComponent({ ".test": 5, "@valueChange": (value) => ... }, "дети");
  *
  * Фабрика, а не отдельный customEl(Class): B фиксируется здесь, на регистрации,
  * поэтому инлайновые обработчики "@событие" получают точный тип payload. Если

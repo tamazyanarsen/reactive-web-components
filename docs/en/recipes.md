@@ -344,7 +344,7 @@ test("the button increments the counter and emits an event", async () => {
   const counterFactory = useCustomComponent(Counter, nextTag());
 
   const seen: number[] = [];
-  const element = counterFactory({ ".value": 1, "@change": (e) => seen.push(e.detail) });
+  const element = counterFactory({ ".value": 1, "@change": (value) => seen.push(value) });
   document.body.append(element);
 
   // The shadow root is open by default, so the test can reach inside.

@@ -61,7 +61,7 @@ export const counter = useCustomComponent(Counter, "x-counter");
 // Демо выше: сигнал родителя привязан к пропсу и обновляется из события.
 const total = signal(3);
 div(
-  counter({ ".value": total, "@change": (event) => total.set(event.detail) }),
+  counter({ ".value": total, "@change": (value) => total.set(value) }),
   p(() => `Twice the value: ${total() * 2}`),
 );
 ```

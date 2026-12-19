@@ -16,7 +16,7 @@ const setup = (config: CustomElementOptions<Popover> = {}) => {
     rwcPopover(
       {
         "@open": () => log.push("open"),
-        "@close": (event) => log.push(`close:${event.detail}`),
+        "@close": (detail) => log.push(`close:${detail}`),
         ...config,
       },
       trigger,

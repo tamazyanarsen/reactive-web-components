@@ -176,7 +176,7 @@ class SearchDemo extends defineComponent({ props: {}, styles: [BASE_CSS, DEMO_CS
       {},
       peopleSearch({
         ".delay": 300,
-        "@select": (event) => chosen.set(`${event.detail.name} — ${event.detail.role}`),
+        "@select": (person) => chosen.set(`${person.name} — ${person.role}`),
       }),
       div(
         cls`stats`,

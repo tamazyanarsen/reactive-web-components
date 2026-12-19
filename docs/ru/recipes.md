@@ -343,7 +343,7 @@ test("кнопка увеличивает счётчик и шлёт событ�
   const counterFactory = useCustomComponent(Counter, nextTag());
 
   const seen: number[] = [];
-  const element = counterFactory({ ".value": 1, "@change": (e) => seen.push(e.detail) });
+  const element = counterFactory({ ".value": 1, "@change": (value) => seen.push(value) });
   document.body.append(element);
 
   // shadow по умолчанию open — внутренности доступны тесту.

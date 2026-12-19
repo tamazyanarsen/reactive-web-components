@@ -201,10 +201,20 @@ describe("события", () => {
     const emitter = useCustomComponent(Emitter, nextTag("emitter"));
 
     const received: number[] = [];
-    const element = mount(emitter({ "@valueChange": (event) => received.push(event.detail) }));
+    let seenEvent: CustomEvent<number> | undefined;
+    const element = mount(
+      emitter({
+        "@valueChange": (value, event) => {
+          received.push(value);
+          seenEvent = event;
+        },
+      }),
+    );
 
     shadowOf(element).querySelector("button")!.dispatchEvent(new Event("click"));
     expect(received).toEqual([42]);
+    expect(seenEvent).toBeInstanceOf(CustomEvent);
+    expect(seenEvent!.detail).toBe(42);
   });
 
   test("имя события переводится в kebab-case", () => {

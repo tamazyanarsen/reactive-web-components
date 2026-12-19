@@ -18,7 +18,7 @@ describe("rwc-checkbox", () => {
 
   test("клик переключает, отражает checked и шлёт change с новым значением", () => {
     const changes: boolean[] = [];
-    const element = mount(rwcCheckbox({ "@change": (event) => changes.push(event.detail) }, "Да"));
+    const element = mount(rwcCheckbox({ "@change": (detail) => changes.push(detail) }, "Да"));
 
     click(root(element));
     expect(element.checked).toBe(true);

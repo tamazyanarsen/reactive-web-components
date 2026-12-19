@@ -46,7 +46,7 @@ describe("rwc-accordion", () => {
 
   test("клик раскрывает пункт, отражает open и шлёт toggle", () => {
     const events: AccordionToggleDetail[] = [];
-    const element = build({ "@toggle": (event) => events.push(event.detail) });
+    const element = build({ "@toggle": (detail) => events.push(detail) });
     const [first] = itemsOf(element);
 
     click(trigger(first!));
@@ -65,7 +65,7 @@ describe("rwc-accordion", () => {
 
   test("без multiple раскрытие сворачивает соседей", () => {
     const events: AccordionToggleDetail[] = [];
-    const element = build({ "@toggle": (event) => events.push(event.detail) });
+    const element = build({ "@toggle": (detail) => events.push(detail) });
     const [first, second] = itemsOf(element);
 
     click(trigger(first!));
@@ -120,7 +120,7 @@ describe("rwc-accordion", () => {
     const inner = rwcAccordion({}, rwcAccordionItem({ ".value": "inner", ".heading": "Вложенный" }, "..."));
     const element = mount(
       rwcAccordion(
-        { "@toggle": (event) => event.target === element && outer.push(event.detail) },
+        { "@toggle": (detail, event) => event.target === element && outer.push(detail) },
         rwcAccordionItem({ ".value": "outer", ".heading": "Внешний", ".open": true }, inner),
       ),
     );

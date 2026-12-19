@@ -49,7 +49,7 @@ class Counter extends defineComponent({
 export const counter = useCustomComponent(Counter, "x-counter");
 
 // Где-то в разметке:
-counter({ ".value": 5, ".step": 2, "@change": (event) => console.log(event.detail) });
+counter({ ".value": 5, ".step": 2, "@change": (value) => console.log(value) });
 ```
 
 ## Несколько версий UI-кита на одной странице
@@ -145,7 +145,7 @@ elements.
 ```ts
 input({ ".valu": "x" });                 // ошибка компиляции: нет такого свойства
 input({ "@input": (e) => e.data });      // e — InputEvent, не Event
-counter({ "@change": (e) => e.detail });  // detail — number, из объявления компонента
+counter({ "@change": (value) => value }); // value — number, из объявления компонента
 ```
 
 Побочный эффект — не нужен ни компилятор шаблонов, ни плагин к редактору:

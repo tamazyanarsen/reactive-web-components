@@ -17,7 +17,7 @@ const setup = () => {
   const selected: string[] = [];
   const trigger = button({ attrs: { slot: "trigger" } }, "Действия");
   const element = mount(
-    rwcDropdownMenu({ ".items": items, ".label": "Действия", "@select": (event) => selected.push(event.detail) }, trigger),
+    rwcDropdownMenu({ ".items": items, ".label": "Действия", "@select": (detail) => selected.push(detail) }, trigger),
   );
   return { element, trigger, selected };
 };

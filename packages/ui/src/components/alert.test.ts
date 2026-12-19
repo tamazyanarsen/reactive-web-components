@@ -56,7 +56,7 @@ describe("rwc-alert", () => {
 
   test("preventDefault() в dismiss оставляет сообщение на месте", () => {
     const element = mount(
-      rwcAlert({ ".dismissible": true, "@dismiss": (event) => event.preventDefault() }, "Текст"),
+      rwcAlert({ ".dismissible": true, "@dismiss": (_, event) => event.preventDefault() }, "Текст"),
     );
     click(closeButton(element)!);
     expect(element.hidden).toBe(false);

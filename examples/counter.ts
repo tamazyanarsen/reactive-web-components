@@ -118,9 +118,9 @@ class CounterDemo extends defineComponent({ props: {}, styles: [BASE_CSS, DEMO_C
           ".value": guests,
           ".min": 1,
           ".max": 6,
-          "@change": (event) => {
-            guests.set(event.detail);
-            lastEvent.set(`гости → ${event.detail}`);
+          "@change": (value) => {
+            guests.set(value);
+            lastEvent.set(`гости → ${value}`);
           },
         }),
         span(cls`muted`, "от 1 до 6 — кнопки гаснут на границах"),
@@ -133,9 +133,9 @@ class CounterDemo extends defineComponent({ props: {}, styles: [BASE_CSS, DEMO_C
           ".min": 1,
           ".max": 30,
           ".step": 2,
-          "@change": (event) => {
-            nights.set(event.detail);
-            lastEvent.set(`ночи → ${event.detail}`);
+          "@change": (value) => {
+            nights.set(value);
+            lastEvent.set(`ночи → ${value}`);
           },
         }),
         span(cls`muted`, "шаг 2"),

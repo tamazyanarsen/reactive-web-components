@@ -58,7 +58,7 @@ describe("rwc-tabs", () => {
 
   test("change от поля внутри панели не путается с выбором вкладки", () => {
     const changes: string[] = [];
-    const element = build({ "@tabChange": (event) => changes.push(event.detail) });
+    const element = build({ "@tabChange": (detail) => changes.push(detail) });
     const field = document.createElement("input");
     panelsOf(element)[0]!.append(field);
     field.dispatchEvent(new Event("change", { bubbles: true }));
@@ -67,7 +67,7 @@ describe("rwc-tabs", () => {
 
   test("клик выбирает вкладку и шлёт tab-change", () => {
     const changes: string[] = [];
-    const element = build({ "@tabChange": (event) => changes.push(event.detail) });
+    const element = build({ "@tabChange": (detail) => changes.push(detail) });
 
     click(tabsOf(element)[2]!);
     expect(changes).toEqual(["c"]);
@@ -81,7 +81,7 @@ describe("rwc-tabs", () => {
 
   test("стрелки с зацикливанием, Home и End; auto выбирает при фокусе", () => {
     const changes: string[] = [];
-    const element = build({ "@tabChange": (event) => changes.push(event.detail) });
+    const element = build({ "@tabChange": (detail) => changes.push(detail) });
     const tabs = tabsOf(element);
 
     press(tabs[0]!, "ArrowRight");
@@ -102,7 +102,7 @@ describe("rwc-tabs", () => {
 
   test("manual: стрелки только двигают фокус, Enter выбирает", () => {
     const changes: string[] = [];
-    const element = build({ ".activation": "manual", "@tabChange": (event) => changes.push(event.detail) });
+    const element = build({ ".activation": "manual", "@tabChange": (detail) => changes.push(detail) });
     const tabs = tabsOf(element);
 
     press(tabs[0]!, "ArrowRight");

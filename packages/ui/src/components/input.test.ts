@@ -30,7 +30,7 @@ describe("rwc-input", () => {
 
   test("ввод обновляет value и шлёт input с текстом; наружу не протекает нативный input", () => {
     const details: unknown[] = [];
-    const element = mount(rwcInput({ "@input": (event) => details.push(event.detail) }));
+    const element = mount(rwcInput({ "@input": (detail) => details.push(detail) }));
 
     type(element, "abc");
     expect(element.value).toBe("abc");
@@ -39,7 +39,7 @@ describe("rwc-input", () => {
 
   test("change приходит при фиксации значения", () => {
     const changes: string[] = [];
-    const element = mount(rwcInput({ "@change": (event) => changes.push(event.detail) }));
+    const element = mount(rwcInput({ "@change": (detail) => changes.push(detail) }));
     type(element, "итог");
     inner(element).dispatchEvent(new Event("change", { bubbles: true }));
     expect(changes).toEqual(["итог"]);

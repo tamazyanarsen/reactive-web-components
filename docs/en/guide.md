@@ -504,7 +504,8 @@ By default events bubble and cross the shadow boundary
 You can listen through the factory config or with a plain `addEventListener`:
 
 ```ts
-field({ "@valueChange": (event) => console.log(event.detail) }); // detail is typed
+field({ "@valueChange": (value) => console.log(value) }); // value is typed
+field({ "@valueChange": (value, event) => event.preventDefault() }); // the event itself is second
 element.addEventListener("value-change", handler);
 ```
 

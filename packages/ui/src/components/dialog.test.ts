@@ -14,7 +14,7 @@ const setup = (config: CustomElementOptions<Dialog> = {}, ...children: Node[]) =
     rwcDialog(
       {
         "@open": () => log.push("open"),
-        "@close": (event) => log.push(`close:${event.detail satisfies DialogCloseReason}`),
+        "@close": (reason) => log.push(`close:${reason satisfies DialogCloseReason}`),
         ...config,
       },
       ...children,

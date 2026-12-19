@@ -123,7 +123,7 @@ class RatingDemo extends defineComponent({ props: {}, styles: [BASE_CSS, DEMO_CS
         starRating({
           ".value": myScore,
           ".max": maxStars,
-          "@change": (event) => myScore.set(event.detail),
+          "@change": (value) => myScore.set(value),
         }),
       ),
       div(

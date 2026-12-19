@@ -24,7 +24,7 @@ const counter = useCustomComponent(DemoCounter, "demo-counter");
 export default () => {
   const total = signal(3);
   return div(
-    counter({ ".value": total, ".step": 1, "@change": (event) => total.set(event.detail) }),
+    counter({ ".value": total, ".step": 1, "@change": (value) => total.set(value) }),
     p(() => `Twice the value: ${total() * 2}`),
   );
 };

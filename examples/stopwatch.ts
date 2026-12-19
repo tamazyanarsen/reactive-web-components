@@ -164,7 +164,7 @@ class StopwatchDemo extends defineComponent({ props: {}, styles: [BASE_CSS, DEMO
           () =>
             stopwatch({
               ".running": true,
-              "@lap": (event) => lastLap.set(`круг на ${format(event.detail)}`),
+              "@lap": (lap) => lastLap.set(`круг на ${format(lap)}`),
             }),
           () => div(cls`note`, "секундомер размонтирован — новый экземпляр начнёт с нуля"),
         ),

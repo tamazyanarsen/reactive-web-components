@@ -344,7 +344,7 @@ class Chip extends defineComponent({
 
 ```ts
 const counter = useCustomComponent(Counter, "x-counter");
-counter({ ".value": 5, "@change": (e) => e.detail }, "дети");
+counter({ ".value": 5, "@change": (value) => console.log(value) }, "дети");
 ```
 
 ### `configCustomComponent(component, baseTagName)`

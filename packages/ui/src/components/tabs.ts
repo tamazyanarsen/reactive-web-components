@@ -146,7 +146,7 @@ const keyOf = (item: Tab | TabPanel, index: number) => item.props.value() || Str
 /**
  * Вкладки по WAI-ARIA APG:
  *
- *   rwcTabs({ ".value": "general", "@tabChange": (e) => e.detail },
+ *   rwcTabs({ ".value": "general", "@tabChange": (value) => value },
  *     rwcTab({ ".value": "general" }, "Общее"),
  *     rwcTab({ ".value": "access" }, "Доступ"),
  *     rwcTabPanel({ ".value": "general" }, ...),

@@ -342,7 +342,7 @@ Registers the component and returns a factory.
 
 ```ts
 const counter = useCustomComponent(Counter, "x-counter");
-counter({ ".value": 5, "@change": (e) => e.detail }, "children");
+counter({ ".value": 5, "@change": (value) => console.log(value) }, "children");
 ```
 
 ### `configCustomComponent(component, baseTagName)`

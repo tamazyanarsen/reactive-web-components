@@ -61,7 +61,7 @@ export const counter = useCustomComponent(Counter, "x-counter");
 // The demo above: a parent signal bound to the prop and updated from the event.
 const total = signal(3);
 div(
-  counter({ ".value": total, "@change": (event) => total.set(event.detail) }),
+  counter({ ".value": total, "@change": (value) => total.set(value) }),
   p(() => `Twice the value: ${total() * 2}`),
 );
 ```

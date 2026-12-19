@@ -504,7 +504,8 @@ this.events.valueChange("новое");  // dispatchEvent(new CustomEvent("value-
 Слушать можно и через конфиг фабрики, и обычным `addEventListener`:
 
 ```ts
-field({ "@valueChange": (event) => console.log(event.detail) }); // detail типизирован
+field({ "@valueChange": (value) => console.log(value) }); // value типизирован
+field({ "@valueChange": (value, event) => event.preventDefault() }); // само событие — вторым аргументом
 element.addEventListener("value-change", handler);
 ```
 

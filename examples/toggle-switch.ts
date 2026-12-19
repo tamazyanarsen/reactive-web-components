@@ -138,12 +138,12 @@ class SwitchDemo extends defineComponent({ props: {}, styles: [BASE_CSS] }) {
         toggleSwitch({
           ".label": "светлая тема",
           ".checked": lightTheme,
-          "@change": (event) => lightTheme.set(event.detail),
+          "@change": (value) => lightTheme.set(value),
         }),
         toggleSwitch({
           ".label": "компактно",
           ".checked": compact,
-          "@change": (event) => compact.set(event.detail),
+          "@change": (value) => compact.set(value),
         }),
         toggleSwitch({ ".label": "заблокирован", ".checked": true, ".disabled": true }),
       ),

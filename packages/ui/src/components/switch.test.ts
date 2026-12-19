@@ -18,7 +18,7 @@ describe("rwc-switch", () => {
 
   test("клик переключает, отражает checked и шлёт change", () => {
     const changes: boolean[] = [];
-    const element = mount(rwcSwitch({ "@change": (event) => changes.push(event.detail) }));
+    const element = mount(rwcSwitch({ "@change": (detail) => changes.push(detail) }));
 
     click(root(element));
     expect(element.checked).toBe(true);

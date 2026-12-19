@@ -48,7 +48,7 @@ class Counter extends defineComponent({
 export const counter = useCustomComponent(Counter, "x-counter");
 
 // Somewhere in your markup:
-counter({ ".value": 5, ".step": 2, "@change": (event) => console.log(event.detail) });
+counter({ ".value": 5, ".step": 2, "@change": (value) => console.log(value) });
 ```
 
 ## Several versions of a UI kit on one page
@@ -142,7 +142,7 @@ missing prop only shows up at runtime. Here markup is ordinary TypeScript:
 ```ts
 input({ ".valu": "x" });                  // compile error: no such property
 input({ "@input": (e) => e.data });        // e is InputEvent, not Event
-counter({ "@change": (e) => e.detail });   // detail is number, from the declaration
+counter({ "@change": (value) => value });  // value is number, from the declaration
 ```
 
 A side benefit: no template compiler and no editor plugin are needed. Go to

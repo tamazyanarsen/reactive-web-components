@@ -148,7 +148,7 @@ bind a field to a control through its `value` (or `checked`) prop and its events
 
 ```ts
 const email = signUp.field("email");
-rwcInput({ ".value": email.value, "@input": (event) => email.value.set(event.detail), "@blur": email.touch });
+rwcInput({ ".value": email.value, "@input": (value) => email.value.set(value), "@blur": email.touch });
 ```
 
 ## Notes

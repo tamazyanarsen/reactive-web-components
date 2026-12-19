@@ -41,7 +41,7 @@ describe("rwc-select", () => {
 
   test("выбор пользователя меняет value и шлёт change", () => {
     const changes: string[] = [];
-    const element = mount(rwcSelect({ ".options": LANGS, "@change": (event) => changes.push(event.detail) }));
+    const element = mount(rwcSelect({ ".options": LANGS, "@change": (detail) => changes.push(detail) }));
     choose(element, "en");
     expect(element.value).toBe("en");
     expect(changes).toEqual(["en"]);

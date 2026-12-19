@@ -604,9 +604,9 @@ class NestedDemo extends defineComponent({ props: {} }) {
       class: ["demo-host", theme, { "is-empty": isEmpty }],
       ".value": count,
       ".locked": isEmpty,
-      "@inc": (event) => {
-        log("event", `counter-card прислала inc с payload ${event.detail}`);
-        count.set(event.detail);
+      "@inc": (value) => {
+        log("event", `counter-card прислала inc с payload ${value}`);
+        count.set(value);
       },
       "@reset": () => {
         log("event", "counter-card прислала reset");

@@ -149,7 +149,7 @@ class TabsDemo extends defineComponent({ props: {}, styles: [BASE_CSS, DEMO_CSS]
         {
           ".tabs": tabList,
           ".active": activeTab,
-          "@tabChange": (event) => activeTab.set(event.detail),
+          "@tabChange": (value) => activeTab.set(value),
           // Шаблон панели: tab приходит из объявления компонента и типизирован.
           // compactPanels читается здесь же — значит панель пересоберётся и при
           // смене вида, а не только при смене вкладки.

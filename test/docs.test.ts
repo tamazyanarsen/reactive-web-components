@@ -86,7 +86,7 @@ describe("README: счётчик", () => {
   test("считает и шлёт событие с типизированным payload", () => {
     const seen: number[] = [];
     const element = mount(
-      counter({ ".value": 5, ".step": 2, "@change": (event) => seen.push(event.detail) }),
+      counter({ ".value": 5, ".step": 2, "@change": (value) => seen.push(value) }),
     );
 
     const [minus, plus] = element.shadowRoot!.querySelectorAll("button");

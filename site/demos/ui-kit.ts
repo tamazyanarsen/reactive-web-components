@@ -100,9 +100,9 @@ export default () => {
           {
             ".open": dialogOpen,
             ".label": "Delete file?",
-            "@close": (event) => {
+            "@close": (reason) => {
               dialogOpen.set(false);
-              lastAction.set(`dialog closed: ${event.detail}`);
+              lastAction.set(`dialog closed: ${reason}`);
             },
           },
           span({ attrs: { slot: "header" } }, "Delete file?"),
@@ -126,7 +126,7 @@ export default () => {
               { separator: true },
               { value: "delete", label: "Delete" },
             ],
-            "@select": (event) => lastAction.set(`menu: ${event.detail}`),
+            "@select": (value) => lastAction.set(`menu: ${value}`),
           },
           rwcButton({ attrs: { slot: "trigger" } }, "Actions"),
         ),
