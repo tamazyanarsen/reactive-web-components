@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>rwc — UI kit</title>
+    <link rel="stylesheet" href="./src/theme.css" />
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        padding: 24px 16px 60px;
+        background: var(--rwc-surface-muted);
+        color: var(--rwc-text);
+        font: var(--rwc-font-size) / 1.6 var(--rwc-font);
+      }
+      main {
+        max-width: 860px;
+        margin: 0 auto;
+      }
+    </style>
+  </head>
+  <body>
+    <main id="app"></main>
+    <script type="module" src="./dev.ts"></script>
+  </body>
+</html>
